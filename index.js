@@ -4,7 +4,6 @@ import mysql from 'mysql2';
 const app = express();
 const port = 3000;
 
-// Configurar conexión directamente aquí:
 const connection = mysql.createConnection({
   host: 'localhost',
   user: 'root',
@@ -14,17 +13,16 @@ const connection = mysql.createConnection({
 
 connection.connect((err) => {
   if (err) {
-    console.error('❌ Error al conectar con MySQL:', err);
+    console.error(' Error al conectar con MySQL:', err);
     return;
   }
-  console.log('✅ Conectado a la base de datos MySQL.');
+  console.log(' Conectado a la base de datos MySQL.');
 });
 
-// Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Ruta principal (por ejemplo)
+// Ruta principal
 app.get('/', (req, res) => {
   res.send('Servidor funcionando correctamente 🚗');
 });
