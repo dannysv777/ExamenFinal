@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lista de Vehículos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Vehículos Registrados</h1>
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>ID</th>
+      <th>Marca</th>
+      <th>Modelo</th>
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>Acciones</th>
+    </tr>
+    <% vehiculos.forEach(v => { %>
+      <tr>
+        <td><%= v.ID_VEHICULO_49 %></td>
+        <td><%= v.MARCA_49 %></td>
+        <td><%= v.MODELO_49 %></td>
+        <td><%= v.PRECIO_49 %></td>
+        <td><%= v.CANTIDAD_49 %></td>
+        <td><a href="/eliminar/<%= v.ID_VEHICULO_49 %>">Eliminar</a></td>
+      </tr>
+    <% }) %>
+  </table>
+
+  <a href="/">Agregar nuevo</a>
+</body>
+</html>
